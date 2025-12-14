@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+ * Custom styles for Pet Portraits
+ * Designed for accessibility and readability, especially for older users
+ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Ensure text is always readable */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    @apply font-body text-charcoal-900 bg-cream-50;
+    /* Generous line height for readability */
+    line-height: 1.7;
+  }
+  
+  /* Ensure focus states are always visible for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-sage-500 ring-offset-2 ring-offset-cream-50;
+  }
+  
+  /* Make all interactive elements clearly tappable on mobile */
+  button, a, input, select, textarea {
+    min-height: 44px;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display text-charcoal-900;
+  }
+}
+
+@layer components {
+  /* Primary call-to-action button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 
+           bg-sage-600 text-white text-lg font-medium
+           rounded-2xl shadow-soft
+           transition-all duration-200
+           hover:bg-sage-700 hover:shadow-softer hover:-translate-y-0.5
+           active:translate-y-0 active:shadow-soft
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+  
+  /* Secondary button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4
+           bg-white text-charcoal-800 text-lg font-medium
+           border-2 border-charcoal-200 rounded-2xl
+           transition-all duration-200
+           hover:border-sage-400 hover:bg-sage-50
+           active:bg-sage-100;
+  }
+  
+  /* Form input fields */
+  .input-field {
+    @apply w-full px-5 py-4 text-lg
+           bg-white border-2 border-charcoal-200 rounded-xl
+           placeholder:text-charcoal-400
+           transition-colors duration-200
+           hover:border-charcoal-300
+           focus:border-sage-500 focus:ring-0;
+  }
+  
+  /* Style selection card */
+  .style-card {
+    @apply relative bg-white rounded-3xl overflow-hidden
+           border-2 border-transparent
+           shadow-soft cursor-pointer
+           transition-all duration-200
+           hover:shadow-softer hover:-translate-y-1
+           focus-within:ring-2 focus-within:ring-sage-500 focus-within:ring-offset-2;
+  }
+  
+  .style-card.selected {
+    @apply border-sage-500 shadow-softer;
+  }
+  
+  /* Product option card */
+  .product-card {
+    @apply relative p-6 bg-white rounded-2xl
+           border-2 border-charcoal-200 cursor-pointer
+           transition-all duration-200
+           hover:border-sage-400 hover:bg-sage-50;
+  }
+  
+  .product-card.selected {
+    @apply border-sage-500 bg-sage-50;
+  }
+  
+  /* Section container */
+  .section {
+    @apply py-16 md:py-24;
+  }
+  
+  /* Container with comfortable max width */
+  .container-narrow {
+    @apply max-w-4xl mx-auto px-6;
+  }
+  
+  .container-wide {
+    @apply max-w-6xl mx-auto px-6;
+  }
+}
+
+@layer utilities {
+  /* Smooth fade in animation */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Subtle pulse for loading states */
+  .animate-subtle-pulse {
+    animation: subtlePulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes subtlePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cream-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-charcoal-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-charcoal-400;
+}

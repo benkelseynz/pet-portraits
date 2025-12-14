@@ -1,0 +1,144 @@
+{
+  "currency": {
+    "code": "NZD",
+    "symbol": "$",
+    "locale": "en-NZ"
+  },
+  "shipping": {
+    "freeThreshold": 150,
+    "domesticFlat": 0,
+    "note": "Free shipping within New Zealand on orders over $150"
+  },
+  "products": [
+    {
+      "id": "digital",
+      "name": "Digital Download",
+      "description": "High-resolution digital file delivered to your email. Perfect for printing yourself or sharing online.",
+      "icon": "download",
+      "requiresShipping": false,
+      "dailyLimit": null,
+      "sizes": [
+        {
+          "id": "digital-standard",
+          "name": "Standard Download",
+          "description": "2000 x 2000 pixels, suitable for social media and small prints",
+          "price": 20,
+          "isDiscounted": true,
+          "discountPercent": 25
+        },
+        {
+          "id": "digital-high",
+          "name": "High-Resolution Download",
+          "description": "4000 x 4000 pixels, suitable for large prints up to A3",
+          "price": 65,
+          "isDiscounted": true,
+          "discountPercent": 25
+        }
+      ]
+    },
+    {
+      "id": "print",
+      "name": "Premium Paper Print (Unframed)",
+      "description": "Museum-quality print on archival matte paper. Ships flat in protective packaging.",
+      "icon": "photo",
+      "requiresShipping": true,
+      "dailyLimit": 50,
+      "sizes": [
+        {
+          "id": "print-a4",
+          "name": "A4 (21 × 30 cm)",
+          "description": "Perfect for desk frames or smaller wall spaces",
+          "price": 90,
+          "isDiscounted": false,
+          "discountPercent": 0
+        },
+        {
+          "id": "print-a3",
+          "name": "A3 (30 × 42 cm)",
+          "description": "Great for medium wall displays",
+          "price": 135,
+          "isDiscounted": true,
+          "discountPercent": 25
+        },
+        {
+          "id": "print-a2",
+          "name": "A2 (42 × 59 cm)",
+          "description": "Statement piece for larger walls",
+          "price": 190,
+          "isDiscounted": false,
+          "discountPercent": 0
+        }
+      ]
+    },
+    {
+      "id": "print-framed",
+      "name": "Premium Paper Print + Frame",
+      "description": "Museum-quality print beautifully framed and ready to hang. Includes glass and backing.",
+      "icon": "frame",
+      "requiresShipping": true,
+      "dailyLimit": 25,
+      "sizes": [
+        {
+          "id": "framed-a4",
+          "name": "A4 (21 × 30 cm)",
+          "description": "Elegant framed print for smaller spaces",
+          "price": 180,
+          "isDiscounted": false,
+          "discountPercent": 0
+        },
+        {
+          "id": "framed-a3",
+          "name": "A3 (30 × 42 cm)",
+          "description": "Classic framed display piece",
+          "price": 260,
+          "isDiscounted": false,
+          "discountPercent": 0,
+          "popular": true
+        },
+        {
+          "id": "framed-a2",
+          "name": "A2 (42 × 59 cm)",
+          "description": "Impressive large format framed artwork",
+          "price": 350,
+          "isDiscounted": false,
+          "discountPercent": 0
+        }
+      ]
+    },
+    {
+      "id": "canvas",
+      "name": "Stretched Canvas",
+      "description": "Gallery-wrapped canvas on a wooden frame, ready to hang. A stunning centrepiece for any room.",
+      "icon": "canvas",
+      "requiresShipping": true,
+      "dailyLimit": 25,
+      "sizes": [
+        {
+          "id": "canvas-small",
+          "name": "30 × 20 cm",
+          "description": "Compact and charming",
+          "price": 120,
+          "isDiscounted": false,
+          "discountPercent": 0
+        },
+        {
+          "id": "canvas-medium",
+          "name": "60 × 40 cm",
+          "description": "Our most popular canvas size",
+          "price": 280,
+          "isDiscounted": false,
+          "discountPercent": 0,
+          "popular": true
+        },
+        {
+          "id": "canvas-large",
+          "name": "100 × 75 cm",
+          "description": "Impressive statement piece",
+          "price": 420,
+          "isDiscounted": false,
+          "discountPercent": 0
+        }
+      ]
+    }
+  ]
+}

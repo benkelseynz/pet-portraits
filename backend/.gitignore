@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Uploaded files (contain customer data)
+uploads/*
+!uploads/.gitkeep
+
+# Database and orders (contain customer data)
+data/orders.csv
+
+# Draft emails (contain customer data)
+drafts/*
+!drafts/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
