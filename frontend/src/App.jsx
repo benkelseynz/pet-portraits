@@ -156,7 +156,7 @@ export default function App() {
         formData.append('shippingPostcode', customerInfo.postcode);
       }
       
-      const response = await fetch(`${API_URL}/orders`, {
+      const response = await fetch(`${API_URL}/api/orders`, {
         method: 'POST',
         body: formData,
       });
