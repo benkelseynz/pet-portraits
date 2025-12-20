@@ -1,7 +1,7 @@
 /**
  * Email Service
  * 
- * Handles sending order notification emails using Nodemailer.
+ * Handles sending order notification emails using Gmail API.
  * 
  * Auto-sent emails:
  * 1. Business notification (to pawtraitshello@gmail.com)
@@ -11,44 +11,40 @@
  * See gmail-drafts.js for draft email functionality.
  * 
  * Configuration:
- * - Uses Gmail SMTP with App Password
- * - Set GMAIL_APP_PASSWORD in .env file
- * 
- * To set up Gmail App Password:
- * 1. Enable 2FA on your Google account
- * 2. Go to Security > App passwords
- * 3. Create new app password for "Mail"
- * 4. Copy the 16-character password to .env
+ * - Uses Gmail API with OAuth2
+ * - Set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN in environment
  */
 
-import nodemailer from 'nodemailer';
+import { google } from 'googleapis';
 
 const BUSINESS_EMAIL = 'pawtraitshello@gmail.com';
 
-// Create reusable transporter
-let transporter = null;
+// Gmail API service
+let gmailService = null;
 
 /**
- * Initialise the email transporter
+ * Initialise the email service using Gmail API
  */
 export function initEmailService() {
-  const appPassword = process.env.GMAIL_APP_PASSWORD;
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
+  const refreshToken = process.env.GOOGLE_REFRESH_TOKEN;
   
-  if (!appPassword) {
-    console.log('⚠ GMAIL_APP_PASSWORD not set - emails will be logged but not sent');
+  if (!clientId || !clientSecret || !refreshToken) {
+    console.log('⚠ Gmail API credentials not set - emails will be logged but not sent');
     return false;
   }
   
-  transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: BUSINESS_EMAIL,
-      pass: appPassword,
-    },
-  });
-  
-  console.log('✓ Email service initialised');
-  return true;
+  try {
+    const oauth2Client = new google.auth.OAuth2(clientId, clientSecret);
+    oauth2Client.setCredentials({ refresh_token: refreshToken });
+    gmailService = google.gmail({ version: 'v1', auth: oauth2Client });
+    console.log('✓ Email service initialised (Gmail API)');
+    return true;
+  } catch (error) {
+    console.error('✗ Failed to initialise email service:', error.message);
+    return false;
+  }
 }
 
 /**
@@ -120,29 +116,7 @@ ${order.shippingCity} ${order.shippingPostcode}
     </div>
   `;
   
-  const text = `
-NEW ORDER RECEIVED
-
-Order #${order.id.slice(0, 8).toUpperCase()}
-
-Pet Name: ${order.petName}
-Style: ${order.styleName}
-Product: ${order.productType}${order.productSize ? ` - ${order.productSize}` : ''}
-Price: $${(order.priceCents / 100).toFixed(0)} NZD
-
-CUSTOMER DETAILS:
-Name: ${order.customerName}
-Email: ${order.customerEmail}
-Phone: ${order.customerPhone}
-
-${shippingSection}
-
-Pet image: ${order.imagePath}
-
-Check your Gmail Drafts folder for the payment link and follow-up emails!
-  `;
-  
-  return sendEmail(BUSINESS_EMAIL, subject, text, html);
+  return sendEmail(BUSINESS_EMAIL, subject, html);
 }
 
 /**
@@ -211,61 +185,47 @@ export async function sendCustomerConfirmation(order) {
     </div>
   `;
   
-  const text = `
-Thank you for your order, ${order.customerName.split(' ')[0]}!
-
-We've received your order request for ${order.petName}'s ${order.styleName.toLowerCase()} portrait.
-
-ORDER SUMMARY
--------------
-Order Reference: #${order.id.slice(0, 8).toUpperCase()}
-Pet: ${order.petName}
-Style: ${order.styleName}
-Product: ${order.productType}${order.productSize ? ` - ${order.productSize}` : ''}
-Total: $${(order.priceCents / 100).toFixed(0)} NZD
-
-WHAT HAPPENS NEXT?
-------------------
-1. Photo Review - We'll check your photo is suitable (1-2 business days)
-2. Payment - You'll receive an email with a secure Stripe payment link
-3. Creation - Your portrait will be created within ${fulfilmentTime} business days
-4. Delivery - ${order.requiresShipping ? 'Shipped to your address with tracking' : 'Emailed directly to you'}
-
-Questions? Contact us at pawtraitshello@gmail.com
-
----
-Pawtraits - Custom pet portraits made in New Zealand
-@pawtraits_nz
-  `;
-  
-  return sendEmail(order.customerEmail, subject, text, html);
+  return sendEmail(order.customerEmail, subject, html);
 }
 
 /**
- * Core email sending function
+ * Core email sending function using Gmail API
  */
-async function sendEmail(to, subject, text, html) {
-  // If transporter not configured, log the email instead
-  if (!transporter) {
-    console.log('\n--- EMAIL (not sent - GMAIL_APP_PASSWORD not configured) ---');
+async function sendEmail(to, subject, html) {
+  if (!gmailService) {
+    console.log('\n--- EMAIL (not sent - Gmail API not configured) ---');
     console.log(`To: ${to}`);
     console.log(`Subject: ${subject}`);
-    console.log(`Text preview: ${text.slice(0, 200)}...`);
     console.log('--- END EMAIL ---\n');
     return { success: true, simulated: true };
   }
   
   try {
-    const info = await transporter.sendMail({
-      from: `"Pawtraits" <${BUSINESS_EMAIL}>`,
-      to,
-      subject,
-      text,
-      html,
+    const message = [
+      `From: "Pawtraits" <${BUSINESS_EMAIL}>`,
+      `To: ${to}`,
+      `Subject: ${subject}`,
+      'MIME-Version: 1.0',
+      'Content-Type: text/html; charset=utf-8',
+      '',
+      html
+    ].join('\r\n');
+    
+    const encodedMessage = Buffer.from(message)
+      .toString('base64')
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+    
+    const response = await gmailService.users.messages.send({
+      userId: 'me',
+      requestBody: {
+        raw: encodedMessage
+      }
     });
     
-    console.log(`✓ Email sent to ${to}: ${info.messageId}`);
-    return { success: true, messageId: info.messageId };
+    console.log(`✓ Email sent to ${to}: ${response.data.id}`);
+    return { success: true, messageId: response.data.id };
     
   } catch (error) {
     console.error(`✗ Failed to send email to ${to}:`, error.message);
