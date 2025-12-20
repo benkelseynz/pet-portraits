@@ -27,7 +27,7 @@ import Footer from './components/Footer';
 import { loadPricingData, getFreeShippingThreshold, getFinalPrice } from './config/pricing';
 
 // API base URL - uses Vite proxy in development
-const API_URL = '/api';
+const API_URL = '';
 
 export default function App() {
   // Pricing data loading state
