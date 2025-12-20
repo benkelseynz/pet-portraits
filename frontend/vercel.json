@@ -1,5 +1,5 @@
 {
-    "rewrites": [
-      { "source": "/api/:path*", "destination": "pet-portraits-production.up.railway.app/api/:path*" }
-    ]
-  }
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://pet-portraits-production.up.railway.app/api/:path*" }
+  ]
+}
